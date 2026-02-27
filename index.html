@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OJT Monitoring System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>OJT Daily Time Record</h1>
+
+  <div class="controls">
+    <div class="date-group">
+      <label>Select Date:</label>
+      <input type="date" id="date">
+    </div>
+
+    <div class="time-group">
+      <label>Time In:</label>
+      <select id="inHour"></select> :
+      <select id="inMinute"></select>
+      <select id="inPeriod">
+        <option>AM</option>
+        <option>PM</option>
+      </select>
+    </div>
+
+    <div class="time-group">
+      <label>Time Out:</label>
+      <select id="outHour"></select> :
+      <select id="outMinute"></select>
+      <select id="outPeriod">
+        <option>AM</option>
+        <option>PM</option>
+      </select>
+    </div>
+
+    <label>
+      <input type="checkbox" id="lunchBreak" checked>
+      Deduct 1 Hour Lunch
+    </label>
+
+    <div class="buttons">
+      <button onclick="addRecord()">Add Record</button>
+      <button onclick="printRecords()">Print Records</button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time In</th>
+          <th>Time Out</th>
+          <th>Daily Hours</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="recordTable"></tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <h3>Required Hours: 500 hrs</h3>
+    <h3>Hours Consumed: <span id="consumedHours">0.00</span> hrs</h3>
+    <h3>Hours Remaining: <span id="remainingHours">500.00</span> hrs</h3>
+    <h3>Completion: <span id="percentage">0%</span></h3>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
